@@ -1,17 +1,7 @@
-from contextlib import asynccontextmanager
-
-import httpx
 from fastapi import FastAPI
 
 from .config import get_settings
-from .health import router
-
-@asynccontextmanager
-async def lifespan(app: FastAPI): 
-    app.state.http = httpx.AsyncClient(timeout=30)
-    yield
-    #moi thu sau yield chay khi tat - dam bao dong sach
-    await app.state.http.aclose()
+from .health import health_router
 
 settings = get_settings()
 app = FastAPI(
@@ -20,4 +10,4 @@ app = FastAPI(
     docs_url="/docs" if settings.debug else None, #an docs tren prod
 )
 
-app.include_router(router, prefix=settings.api_prefix)
+app.include_router(health_router, prefix=settings.api_prefix)
