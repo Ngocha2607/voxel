@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.19.1",
-    "fastapi>=0.141.1",
+    "fastapi[standard]>=0.141.1",
     "psycopg[binary]>=3.3.4",
     "pwdlib[argon2]>=0.3.1",
     "pydantic-settings>=2.15.0",
@@ -16,6 +16,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "fastapi-cli>=0.0.32",
     "httpx>=0.28.1",
     "pytest>=9.1.1",
     "ruff>=0.16.5",
