@@ -15,28 +15,16 @@ def list_assets(
 
 @router.get("/{asset_id}", response_model=AssetRead, status_code=status.HTTP_200_OK)
 def get_asset(asset_id: int):
-    try:
-        return services.get_asset(asset_id)
-    except AssetNotFoundError as e:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, str(e)) from e
+    return services.get_asset(asset_id)
 
 @router.post("", response_model=AssetRead, status_code=status.HTTP_201_CREATED)
 def create_asset(payload: AssetCreate):
-    try:
-        return services.create_asset(payload)
-    except DuplicateAssetError as e:
-        raise HTTPException(status.HTTP_409_CONFLICT, str(e)) from e
+    return services.create_asset(payload)
 
 @router.patch("/{asset_id}", response_model=AssetRead, status_code=status.HTTP_200_OK)
 def update_asset(asset_id: int, payload: AssetUpdate):
-    try: 
-        return services.update_asset(asset_id, payload)
-    except AssetNotFoundError as e:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, str(e)) from e
-
+    return services.update_asset(asset_id, payload)
+    
 @router.delete("/{asset_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_asser(asset_id: int):
-    try:
-        services.delete_asset(asset_id)
-    except AssetNotFoundError as e:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, str(e)) from e
+    services.delete_asset(asset_id)
