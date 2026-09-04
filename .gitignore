@@ -9,3 +9,6 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# Bản dựng của sổ tay — dựng lại bằng docs/fastapi-manual/_build/
+docs/fastapi-manual/*.pdf
